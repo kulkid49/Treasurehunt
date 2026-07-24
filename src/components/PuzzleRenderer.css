@@ -1,0 +1,176 @@
+.puzzle-card {
+  background: var(--parchment);
+  color: #2a2210;
+  border-radius: 4px;
+  padding: 2rem 2.2rem;
+  max-width: 560px;
+  margin: 0 auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  position: relative;
+  border: 1px solid var(--parchment-dark);
+}
+
+.puzzle-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(139, 42, 42, 0.25);
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.puzzle-card.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
+}
+
+.puzzle-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wax);
+  margin-bottom: 1.1rem;
+}
+
+.puzzle-final-tag {
+  margin-left: auto;
+  background: var(--wax);
+  color: var(--parchment);
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.65rem;
+}
+
+.puzzle-prompt {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin: 0 0 1.3rem;
+}
+
+.puzzle-riddle {
+  font-style: italic;
+}
+
+.puzzle-hint {
+  font-size: 0.9rem;
+  color: #5b4b23;
+  margin: -0.8rem 0 1rem;
+}
+
+.puzzle-expression,
+.cipher-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0 0 1.4rem;
+  color: #3a2e10;
+}
+
+.anagram-letters {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+}
+
+.anagram-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: var(--ink);
+  color: var(--brass-bright);
+  font-weight: 700;
+  border-radius: 3px;
+  font-size: 1.1rem;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-option {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--parchment-dark);
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #2a2210;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.quiz-option:hover {
+  background: rgba(201, 162, 39, 0.35);
+  transform: translateX(2px);
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.3rem;
+  font-size: 0.95rem;
+  color: var(--verdigris);
+  text-decoration: underline;
+}
+
+.answer-form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.answer-form input {
+  flex: 1;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--parchment-dark);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+  color: #2a2210;
+}
+
+.submit-btn {
+  padding: 0.65rem 1.3rem;
+  background: var(--wax);
+  color: var(--parchment);
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  transition: background 0.15s ease;
+}
+
+.submit-btn:hover {
+  background: var(--wax-bright);
+}
+
+.puzzle-feedback {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+}
+
+.puzzle-feedback.wrong {
+  color: var(--wax);
+}
+
+@media (max-width: 600px) {
+  .puzzle-card {
+    padding: 1.5rem 1.3rem;
+  }
+}

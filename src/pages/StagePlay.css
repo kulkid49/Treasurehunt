@@ -1,0 +1,152 @@
+.stage-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--parchment-dim);
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-bottom: 2.2rem;
+}
+
+.back-link:hover {
+  color: var(--brass-bright);
+}
+
+.stage-intro {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+}
+
+.stage-theme {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.7rem;
+  color: var(--verdigris-bright);
+  margin-bottom: 0.8rem;
+}
+
+.stage-intro h1 {
+  font-size: 1.8rem;
+  color: var(--parchment);
+  margin-bottom: 0.7rem;
+}
+
+.stage-tagline {
+  font-style: italic;
+  color: var(--parchment-dim);
+  margin: 0 0 1.4rem;
+}
+
+.stage-count {
+  font-size: 0.85rem;
+  color: var(--parchment-dark);
+  margin: 0 0 1.8rem;
+}
+
+.begin-btn {
+  display: inline-block;
+  background: var(--brass);
+  color: var(--ink);
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.begin-btn:hover {
+  background: var(--brass-bright);
+}
+
+.begin-btn.secondary {
+  background: transparent;
+  border: 1px solid var(--ink-line);
+  color: var(--parchment-dim);
+}
+
+.begin-btn.secondary:hover {
+  border-color: var(--brass);
+  color: var(--brass-bright);
+}
+
+.stage-title-mini {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--parchment-dark);
+  margin-bottom: 1.4rem;
+}
+
+.treasure-reveal {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+}
+
+.seal {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--wax-bright), var(--wax));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.4rem;
+  color: var(--parchment);
+  box-shadow: 0 0 0 4px rgba(139, 42, 42, 0.2);
+}
+
+.seal.stamp-in {
+  animation: stamp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes stamp {
+  0% { transform: scale(2.2) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(0.9) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.treasure-reveal h2 {
+  color: var(--parchment);
+  font-size: 1.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.treasure-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--brass-bright);
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+}
+
+.treasure-caption {
+  color: var(--parchment-dim);
+  font-style: italic;
+  margin: 0 0 2rem;
+}
+
+.reveal-actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
