@@ -12,9 +12,9 @@ const TYPE_META = {
   cipher: { label: 'Cipher', icon: KeyRound },
 };
 
-export default function PuzzleRenderer({ puzzle, index, total, onSolved }) {
+export default function PuzzleRenderer({ puzzle, index, total, onSolved, accent }) {
   const [input, setInput] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | wrong
+  const [status, setStatus] = useState('idle'); // idle | wrong | correct
   const [shake, setShake] = useState(false);
   const meta = TYPE_META[puzzle.type];
   const Icon = meta.icon;
@@ -28,7 +28,8 @@ export default function PuzzleRenderer({ puzzle, index, total, onSolved }) {
   function submitText(e) {
     e.preventDefault();
     if (checkAnswer(input, puzzle.answer)) {
-      onSolved();
+      setStatus('correct');
+      setTimeout(onSolved, 520);
     } else {
       triggerWrong();
     }
@@ -36,7 +37,8 @@ export default function PuzzleRenderer({ puzzle, index, total, onSolved }) {
 
   function submitQuiz(option) {
     if (checkAnswer(option, puzzle.answer)) {
-      onSolved();
+      setStatus('correct');
+      setTimeout(onSolved, 520);
     } else {
       triggerWrong();
     }
@@ -48,7 +50,7 @@ export default function PuzzleRenderer({ puzzle, index, total, onSolved }) {
       : null;
 
   return (
-    <div className={`puzzle-card ${shake ? 'shake' : ''}`}>
+    <div className={`puzzle-card ${shake ? 'shake' : ''} ${status}`} style={{ '--puzzle-accent': accent }}>
       <div className="puzzle-eyebrow">
         <Icon size={16} />
         <span>
@@ -62,7 +64,7 @@ export default function PuzzleRenderer({ puzzle, index, total, onSolved }) {
           <p className="puzzle-prompt">{puzzle.prompt}</p>
           <div className="quiz-options">
             {puzzle.options.map((opt) => (
-              <button key={opt} className="quiz-option" onClick={() => submitQuiz(opt)}>
+              <button key={opt} className="quiz-option" onClick={() => submitQuiz(opt)} disabled={status === 'correct'}>
                 {opt}
               </button>
             ))}
@@ -128,13 +130,14 @@ export default function PuzzleRenderer({ puzzle, index, total, onSolved }) {
             autoComplete="off"
             aria-label="Your answer"
           />
-          <button type="submit" className="submit-btn">
+          <button type="submit" className="submit-btn" disabled={status === 'correct'}>
             Submit
           </button>
         </form>
       )}
 
       {status === 'wrong' && <p className="puzzle-feedback wrong">Not quite. Try again.</p>}
+      {status === 'correct' && <p className="puzzle-feedback correct">Clue solved!</p>}
     </div>
   );
 }
