@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Gem, Sparkles } from 'lucide-react';
 import { getStage } from '../data/stages';
@@ -22,6 +22,13 @@ export default function StagePlay() {
   const [started, setStarted] = useState(alreadyCompleted);
   const [index, setIndex] = useState(alreadyCompleted ? stage?.puzzles.length ?? 0 : getPuzzleIndex(numericId));
   const [justCompleted, setJustCompleted] = useState(false);
+
+  useEffect(() => {
+    setStarted(alreadyCompleted);
+    setIndex(alreadyCompleted ? stage?.puzzles.length ?? 0 : getPuzzleIndex(numericId));
+    setJustCompleted(false);
+  }, [numericId]);
+
   const skin = getThemeSkin(stage?.theme);
   
   // Use explicit stage accent if available, fallback to skin
@@ -120,10 +127,8 @@ export default function StagePlay() {
           <h2>Stage Cleared</h2>
           <p className="treasure-name" style={{
             animation: justCompleted ? `typewriter ${stage.treasure.length * 0.05}s steps(${stage.treasure.length}) forwards` : 'none',
-            overflow: 'hidden',
-            whiteSpace: 'nowrap',
-            width: justCompleted ? '0' : '100%',
-            margin: '0 auto 0.6rem'
+            margin: '0 auto 0.6rem',
+            clipPath: justCompleted ? 'inset(0 100% 0 0)' : 'none'
           }}>
             <Sparkles size={16} /> <span className="treasure-text-reveal">{stage.treasure}</span>
           </p>

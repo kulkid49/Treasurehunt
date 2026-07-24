@@ -138,6 +138,7 @@
 
 .title-word {
   display: inline-block;
+  white-space: nowrap;
 }
 
 .char {
