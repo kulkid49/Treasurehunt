@@ -5,6 +5,9 @@ import { STAGES_EXTENDED } from './stagesExtended';
 const STAGES_CORE = [
   {
     id: 1,
+    accentColor: "#8a7654",
+    motifDesc: "Drifting dust motes in a thin light shaft; faint floorboard-plank texture",
+    icon: "box",
     title: "The Attic Beginning",
     theme: "adventurer",
     tagline: "Dust, old maps, and a first spark of curiosity.",
@@ -48,6 +51,9 @@ const STAGES_CORE = [
   },
   {
     id: 2,
+    accentColor: "#2f6f6b",
+    motifDesc: "Slow-rolling wave-line pattern along the bottom edge",
+    icon: "anchor",
     title: "Harbor of Whispers",
     theme: "pirate",
     tagline: "Salt air, old rope, and a flag that means trouble.",
@@ -90,6 +96,9 @@ const STAGES_CORE = [
   },
   {
     id: 3,
+    accentColor: "#4a4a52",
+    motifDesc: "Diagonal \"rain streak\" lines drifting down slowly; occasional lamp-flicker vignette",
+    icon: "search",
     title: "The Detective's Ledger",
     theme: "noir detective",
     tagline: "Rain on the window, a case file, and a suspicious silence.",
@@ -140,6 +149,9 @@ const STAGES_CORE = [
   },
   {
     id: 4,
+    accentColor: "#3b5bdb",
+    motifDesc: "Slow parallax starfield with 1-2 twinkling stars",
+    icon: "radio",
     title: "Signal from Kepler-9",
     theme: "sci-fi",
     tagline: "Static on the comm channel. Something out there is counting down.",
@@ -195,6 +207,9 @@ const STAGES_CORE = [
   },
   {
     id: 5,
+    accentColor: "#3f7d4e",
+    motifDesc: "Softly pulsing firefly dots drifting upward",
+    icon: "sparkles",
     title: "The Enchanted Grove",
     theme: "fantasy",
     tagline: "Moss-covered stones and a hush that feels like listening.",
@@ -259,6 +274,9 @@ const STAGES_CORE = [
   },
   {
     id: 6,
+    accentColor: "#8b2a2a",
+    motifDesc: "Slow-rotating stone-ring texture behind the card, like a vault door",
+    icon: "gem",
     title: "The Vault of Ages",
     theme: "finale",
     tagline: "Every path you've walked converges here, at the last door.",

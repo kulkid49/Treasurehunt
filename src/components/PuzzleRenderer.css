@@ -8,6 +8,13 @@
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
   position: relative;
   border: 1px solid var(--parchment-dark);
+  animation: puzzle-enter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-style: preserve-3d;
+}
+
+@keyframes puzzle-enter {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .puzzle-card::before {
@@ -119,6 +126,10 @@
   transform: translateX(2px);
 }
 
+.quiz-option:active {
+  transform: scale(0.97);
+}
+
 .map-link {
   display: inline-flex;
   align-items: center;
@@ -160,6 +171,10 @@
   background: var(--wax-bright);
 }
 
+.submit-btn:active {
+  transform: scale(0.95);
+}
+
 .puzzle-feedback {
   margin: 0.9rem 0 0;
   font-size: 0.9rem;
@@ -180,8 +195,9 @@
 }
 
 .puzzle-card.correct {
-  animation: correct-pop 0.5s ease both;
+  animation: correct-out 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42), 0 0 32px color-mix(in srgb, var(--puzzle-accent) 42%, transparent);
+  pointer-events: none;
 }
 
 .puzzle-card.correct::after {
@@ -209,6 +225,9 @@
 .puzzle-feedback.correct {
   color: #2f6b45;
   font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .quiz-option:disabled,
@@ -217,10 +236,10 @@
   opacity: 0.8;
 }
 
-@keyframes correct-pop {
-  0% { transform: translateY(0) scale(1); }
-  45% { transform: translateY(-6px) scale(1.018); }
-  100% { transform: translateY(0) scale(1); }
+@keyframes correct-out {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  30% { transform: translateY(-4px) scale(1.02); opacity: 1; }
+  100% { transform: translateY(15px) scale(0.9); opacity: 0; }
 }
 
 @keyframes correct-burst {
@@ -229,9 +248,17 @@
   100% { transform: scale(1) rotate(0); }
 }
 
+@media (pointer: coarse) {
+  .puzzle-card {
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .puzzle-card,
   .puzzle-card.correct,
   .puzzle-card.correct::after {
     animation: none !important;
+    transition: none !important;
   }
 }

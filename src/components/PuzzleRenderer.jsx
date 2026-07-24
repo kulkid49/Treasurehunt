@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { MapPin, Globe, Calculator, ScrollText, KeyRound, HelpCircle } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { MapPin, Globe, Calculator, ScrollText, KeyRound, HelpCircle, CheckCircle2 } from 'lucide-react';
 import { checkAnswer } from '../utils/answerCheck';
+import { playTick } from '../utils/soundManager';
 import './PuzzleRenderer.css';
 
 const TYPE_META = {
@@ -16,20 +17,28 @@ export default function PuzzleRenderer({ puzzle, index, total, onSolved, accent 
   const [input, setInput] = useState('');
   const [status, setStatus] = useState('idle'); // idle | wrong | correct
   const [shake, setShake] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const cardRef = useRef(null);
+  
   const meta = TYPE_META[puzzle.type];
   const Icon = meta.icon;
 
   function triggerWrong() {
     setStatus('wrong');
     setShake(true);
-    setTimeout(() => setShake(false), 400);
+    setTimeout(() => {
+      setShake(false);
+      // Wait for the red glow to fade
+      setTimeout(() => setStatus('idle'), 600);
+    }, 400);
   }
 
   function submitText(e) {
     e.preventDefault();
     if (checkAnswer(input, puzzle.answer)) {
       setStatus('correct');
-      setTimeout(onSolved, 520);
+      playTick();
+      setTimeout(onSolved, 800);
     } else {
       triggerWrong();
     }
@@ -38,10 +47,27 @@ export default function PuzzleRenderer({ puzzle, index, total, onSolved, accent 
   function submitQuiz(option) {
     if (checkAnswer(option, puzzle.answer)) {
       setStatus('correct');
-      setTimeout(onSolved, 520);
+      playTick();
+      setTimeout(onSolved, 800);
     } else {
       triggerWrong();
     }
+  }
+
+  function handleMouseMove(e) {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const tiltX = (y - centerY) / 20;
+    const tiltY = (centerX - x) / 20;
+    setTilt({ x: tiltX, y: tiltY });
+  }
+
+  function handleMouseLeave() {
+    setTilt({ x: 0, y: 0 });
   }
 
   const mapsUrl =
@@ -50,7 +76,16 @@ export default function PuzzleRenderer({ puzzle, index, total, onSolved, accent 
       : null;
 
   return (
-    <div className={`puzzle-card ${shake ? 'shake' : ''} ${status}`} style={{ '--puzzle-accent': accent }}>
+    <div 
+      ref={cardRef}
+      className={`puzzle-card ${shake ? 'shake' : ''} ${status}`} 
+      style={{ 
+        '--puzzle-accent': accent,
+        transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
       <div className="puzzle-eyebrow">
         <Icon size={16} />
         <span>
@@ -137,7 +172,11 @@ export default function PuzzleRenderer({ puzzle, index, total, onSolved, accent 
       )}
 
       {status === 'wrong' && <p className="puzzle-feedback wrong">Not quite. Try again.</p>}
-      {status === 'correct' && <p className="puzzle-feedback correct">Clue solved!</p>}
+      {status === 'correct' && (
+        <p className="puzzle-feedback correct">
+          <CheckCircle2 size={18} className="feedback-icon" /> Clue solved!
+        </p>
+      )}
     </div>
   );
 }

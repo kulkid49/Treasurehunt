@@ -1,6 +1,9 @@
 export const STAGES_EXTENDED = [
   {
     "id": 7,
+    "accentColor": "#c07830",
+    "motifDesc": "Drifting lantern-glow bokeh circles, faint smoke curl",
+    "icon": "flame",
     "title": "Whispering Bazaar",
     "theme": "arabian nights",
     "tagline": "Spice smoke curls through lantern-lit stalls.",
@@ -60,6 +63,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 8,
+    "accentColor": "#7fb3c7",
+    "motifDesc": "Slow horizontal snowdrift lines, occasional soft snowflake fall",
+    "icon": "snowflake",
     "title": "Frostbound Outpost",
     "theme": "arctic expedition",
     "tagline": "Wind howls, but something older is listening.",
@@ -104,6 +110,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 9,
+    "accentColor": "#a8873f",
+    "motifDesc": "Slowly rotating gear silhouettes in the corners",
+    "icon": "cog",
     "title": "Clockwork Atelier",
     "theme": "steampunk",
     "tagline": "Gears turn where machinery and magic meet.",
@@ -160,6 +169,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 10,
+    "accentColor": "#1f5f5b",
+    "motifDesc": "Rising bubble particles, gentle underwater light-ray sway",
+    "icon": "ship",
     "title": "The Sunken Galleon",
     "theme": "deep sea",
     "tagline": "Coral has claimed the wreck, but not its secrets.",
@@ -210,6 +222,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 11,
+    "accentColor": "#b5495b",
+    "motifDesc": "Falling cherry-blossom petals drifting diagonally",
+    "icon": "swords",
     "title": "Samurai's Vow",
     "theme": "feudal japan",
     "tagline": "Cherry blossoms fall over a silent dojo.",
@@ -266,6 +281,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 12,
+    "accentColor": "#c0392b",
+    "motifDesc": "Alternating diagonal tent-stripe background, subtle spotlight sweep",
+    "icon": "star",
     "title": "Under the Big Top",
     "theme": "carnival",
     "tagline": "The ringmaster's smile hides a puzzle.",
@@ -315,6 +333,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 13,
+    "accentColor": "#b8860b",
+    "motifDesc": "Slow horizontal dust-haze drift, faint camel-caravan silhouette line",
+    "icon": "scroll",
     "title": "The Silk Merchant's Ledger",
     "theme": "silk road",
     "tagline": "Camels rest while caravans trade in secrets.",
@@ -371,6 +392,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 14,
+    "accentColor": "#7a5c3e",
+    "motifDesc": "Faint sketch-line texture, candle-flicker vignette",
+    "icon": "palette",
     "title": "Renaissance Workshop",
     "theme": "renaissance art",
     "tagline": "Paint and marble dust settle over old sketches.",
@@ -415,6 +439,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 15,
+    "accentColor": "#5c3a5c",
+    "motifDesc": "Soft smoky haze drift, subtle Art-Deco line border pulse",
+    "icon": "music",
     "title": "Jazz Age Hideaway",
     "theme": "speakeasy",
     "tagline": "A password gets you through the door, not the vault.",
@@ -471,6 +498,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 16,
+    "accentColor": "#3d5a5a",
+    "motifDesc": "Slow fog drift across a horizon line, faint oar-ripple pattern",
+    "icon": "flag",
     "title": "Viking Longship",
     "theme": "norse saga",
     "tagline": "Oars cut through fog toward an unmarked shore.",
@@ -521,6 +551,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 17,
+    "accentColor": "#5a8f5a",
+    "motifDesc": "Slowly bubbling flask outline in the corner, faint glow pulse",
+    "icon": "flask-conical",
     "title": "The Alchemist's Study",
     "theme": "alchemy",
     "tagline": "Bubbling flasks promise more than gold.",
@@ -586,6 +619,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 18,
+    "accentColor": "#6b2737",
+    "motifDesc": "Soft curtain-fold shadow drift, faint spotlight flicker",
+    "icon": "drama",
     "title": "Opera House Underground",
     "theme": "film noir",
     "tagline": "Backstage passages hide more than props.",
@@ -641,6 +677,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 19,
+    "accentColor": "#3a6ea5",
+    "motifDesc": "Falling rain-streak lines, ripple rings on a still-water strip",
+    "icon": "cloud-rain",
     "title": "Monsoon Over the Ghats",
     "theme": "monsoon",
     "tagline": "Rain drums on stone temples by the river.",
@@ -711,6 +750,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 20,
+    "accentColor": "#8a6d3a",
+    "motifDesc": "Faint compass-rose rotation in background, ink-blot texture",
+    "icon": "compass",
     "title": "The Cartographer's Study",
     "theme": "cartography guild",
     "tagline": "Old maps disagree about where the treasure lies.",
@@ -769,6 +811,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 21,
+    "accentColor": "#4d7a3f",
+    "motifDesc": "Slow-swaying bamboo-stalk silhouettes, dappled light shift",
+    "icon": "trees",
     "title": "Bamboo Grove Sanctuary",
     "theme": "jungle temple",
     "tagline": "Moss-covered statues watch from the canopy.",
@@ -833,6 +878,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 22,
+    "accentColor": "#2e5266",
+    "motifDesc": "Rotating lighthouse-beam sweep across the background",
+    "icon": "lighthouse",
     "title": "The Lighthouse Keeper's Log",
     "theme": "coastal mystery",
     "tagline": "A beam sweeps the fog, but the keeper is gone.",
@@ -891,6 +939,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 23,
+    "accentColor": "#4fae8f",
+    "motifDesc": "Slow wave-gradient aurora ripple across the top of the page",
+    "icon": "wind",
     "title": "Aurora Station",
     "theme": "polar science",
     "tagline": "Green light ripples across the polar sky.",
@@ -956,6 +1007,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 24,
+    "accentColor": "#2b2b2b",
+    "motifDesc": "Faint checkerboard texture, one square softly pulsing",
+    "icon": "crown",
     "title": "The Chessmaster's Gambit",
     "theme": "chess",
     "tagline": "Every move here is a riddle in disguise.",
@@ -1011,6 +1065,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 25,
+    "accentColor": "#c9974e",
+    "motifDesc": "Slow drifting sand-dune silhouette parallax",
+    "icon": "sun",
     "title": "Desert Caravan's Rest",
     "theme": "desert crossing",
     "tagline": "Stars guide travelers where the roads disappear.",
@@ -1078,6 +1135,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 26,
+    "accentColor": "#2a9d8f",
+    "motifDesc": "Drifting bioluminescent particle dots, slow current sway",
+    "icon": "waves",
     "title": "Coral Reef Expedition",
     "theme": "deep sea",
     "tagline": "Bioluminescence lights a path few have followed.",
@@ -1133,6 +1193,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 27,
+    "accentColor": "#555566",
+    "motifDesc": "Drifting city-fog layers, faint street-lamp glow pulse",
+    "icon": "file-search",
     "title": "The Alienist's Case File",
     "theme": "noir",
     "tagline": "Something doesn't add up in this city of shadows.",
@@ -1204,6 +1267,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 28,
+    "accentColor": "#9c7a3c",
+    "motifDesc": "Multiple faint clock-hand sweeps at different speeds",
+    "icon": "clock",
     "title": "The Timekeeper's Vault",
     "theme": "clockmaker",
     "tagline": "Every clock in this room tells a different hour.",
@@ -1269,6 +1335,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 29,
+    "accentColor": "#7a3f6b",
+    "motifDesc": "Softly rotating fractured-mirror shard shapes",
+    "icon": "theater",
     "title": "Masquerade of Mirrors",
     "theme": "masquerade ball",
     "tagline": "Every reflection asks a different question.",
@@ -1341,6 +1410,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 30,
+    "accentColor": "#3a3a45",
+    "motifDesc": "Horizontal light-streak sweep (passing train effect)",
+    "icon": "train",
     "title": "Subway at Midnight",
     "theme": "urban mystery",
     "tagline": "The last train left an hour ago. Or did it?",
@@ -1409,6 +1481,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 31,
+    "accentColor": "#2c3e6b",
+    "motifDesc": "Slow-rotating star-chart rings, twinkling points",
+    "icon": "telescope",
     "title": "The Astronomer's Tower",
     "theme": "astronomy",
     "tagline": "Star charts cover every wall but one.",
@@ -1483,6 +1558,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 32,
+    "accentColor": "#b23a1f",
+    "motifDesc": "Rising ember particles, faint heat-shimmer distortion",
+    "icon": "flame",
     "title": "Volcano Island Descent",
     "theme": "volcano",
     "tagline": "Ash falls like snow over black sand.",
@@ -1549,6 +1627,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 33,
+    "accentColor": "#6b5b3a",
+    "motifDesc": "Faint overlapping \"forged map\" outline ghosting in/out",
+    "icon": "stamp",
     "title": "The Forger's Workshop",
     "theme": "counterfeiter",
     "tagline": "Every map here claims to be the real one.",
@@ -1623,6 +1704,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 34,
+    "accentColor": "#2ee6a8",
+    "motifDesc": "Scrolling faint circuit-line grid, flicker glitch pulse",
+    "icon": "cpu",
     "title": "Robot Uprising: Sector 9",
     "theme": "cyberpunk",
     "tagline": "The machines learned to riddle before they learned to rebel.",
@@ -1688,6 +1772,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 35,
+    "accentColor": "#7a6bcf",
+    "motifDesc": "Slowly morphing soft cloud-blob shapes, gentle drift",
+    "icon": "moon-star",
     "title": "The Dream Weaver's Loom",
     "theme": "dream world",
     "tagline": "Nothing here obeys the rules you know.",
@@ -1760,6 +1847,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 36,
+    "accentColor": "#6b4a2f",
+    "motifDesc": "Drifting loose page-shapes, faint dust-mote sparkle",
+    "icon": "book-open",
     "title": "Library of Lost Pages",
     "theme": "library of babel",
     "tagline": "Every book contradicts the one beside it.",
@@ -1825,6 +1915,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 37,
+    "accentColor": "#1f4b5c",
+    "motifDesc": "Slow sonar-ping ring expanding outward on a timer",
+    "icon": "radar",
     "title": "The Submarine Crew's Secret",
     "theme": "submarine",
     "tagline": "Sonar pings back something that shouldn't be there.",
@@ -1903,6 +1996,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 38,
+    "accentColor": "#3d5a99",
+    "motifDesc": "Three faint signal-beams converging toward the card center",
+    "icon": "satellite",
     "title": "Convergence at the Observatory",
     "theme": "space station",
     "tagline": "Signals from three stations arrive at once.",
@@ -1970,6 +2066,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 39,
+    "accentColor": "#8a6bb5",
+    "motifDesc": "Softly rewinding clock-hand flicker, faint page-flip motion",
+    "icon": "hourglass",
     "title": "The Time Traveler's Notebook",
     "theme": "time travel",
     "tagline": "Every entry in this notebook is dated tomorrow.",
@@ -2045,6 +2144,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 40,
+    "accentColor": "#5c4a33",
+    "motifDesc": "Slow quill-stroke line tracing across the background",
+    "icon": "feather",
     "title": "Scriptorium of the Silent Monks",
     "theme": "monastery",
     "tagline": "Ink dries slower here than anywhere else.",
@@ -2117,6 +2219,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 41,
+    "accentColor": "#8f6a3a",
+    "motifDesc": "Two colored glow orbs slowly orbiting and merging",
+    "icon": "flask-conical",
     "title": "The Alchemical Convergence",
     "theme": "alchemy",
     "tagline": "Gold, lead, and riddles share a single formula.",
@@ -2202,6 +2307,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 42,
+    "accentColor": "#4fd1c5",
+    "motifDesc": "Faster, brighter aurora wave ripple than stage 23, rising particles",
+    "icon": "wind",
     "title": "Aurora's Final Ascent",
     "theme": "polar finale",
     "tagline": "The sky itself seems to be counting down.",
@@ -2280,6 +2388,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 43,
+    "accentColor": "#c0392b",
+    "motifDesc": "Heavier ember rise + heat-shimmer than stage 32, low rumble-style pulse on the card border",
+    "icon": "flame",
     "title": "The Vault Beneath the Volcano",
     "theme": "volcano finale",
     "tagline": "Heat rises, and so does the difficulty.",
@@ -2361,6 +2472,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 44,
+    "accentColor": "#4a4a4a",
+    "motifDesc": "Slowly rotating cipher-wheel ring outline behind the card",
+    "icon": "key-round",
     "title": "Convergence of Cipher Guilds",
     "theme": "cipher guild",
     "tagline": "Every code-breaker in history left a piece here.",
@@ -2431,6 +2545,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 45,
+    "accentColor": "#8a6d3a",
+    "motifDesc": "Compass rose from stage 20 now fully unfurled/animating open",
+    "icon": "map",
     "title": "The Last Cartographer",
     "theme": "cartography finale",
     "tagline": "This map only reveals itself to those who've earned it.",
@@ -2509,6 +2626,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 46,
+    "accentColor": "#3a3a4a",
+    "motifDesc": "Endless faint shelving-line perspective drifting slowly inward",
+    "icon": "archive",
     "title": "The Archive at the End of Time",
     "theme": "archive",
     "tagline": "Every riddle ever asked seems to be filed here.",
@@ -2578,6 +2698,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 47,
+    "accentColor": "#c9a227",
+    "motifDesc": "Faint echoes of every prior world's motif cycling subtly behind the card at very low opacity",
+    "icon": "door-open",
     "title": "The Convergence: First Door",
     "theme": "grand finale",
     "tagline": "All the stages before this were leading here.",
@@ -2660,6 +2783,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 48,
+    "accentColor": "#e6c352",
+    "motifDesc": "Same motif, now with a slow heartbeat-pulse glow around the card border",
+    "icon": "door-open",
     "title": "The Convergence: Second Door",
     "theme": "grand finale",
     "tagline": "The second door only opens for those who solved the first.",
@@ -2747,6 +2873,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 49,
+    "accentColor": "#e6c352",
+    "motifDesc": "Motif intensifies further; card border glow pulses faster",
+    "icon": "door-open",
     "title": "The Convergence: Third Door",
     "theme": "grand finale",
     "tagline": "Almost there. The vault itself seems to know.",
@@ -2825,6 +2954,9 @@ export const STAGES_EXTENDED = [
   },
   {
     "id": 50,
+    "accentColor": "#8b2a2a",
+    "motifDesc": "Full-screen slow-rotating compass/seal mandala behind the card; on solve, the biggest particle/sparkle burst in the game",
+    "icon": "gem",
     "title": "The Cartographer's Vault",
     "theme": "grand finale",
     "tagline": "The final door. Fifty treasures led here.",

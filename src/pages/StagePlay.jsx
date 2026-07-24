@@ -5,6 +5,7 @@ import { getStage } from '../data/stages';
 import { getThemeSkin } from '../utils/themeSkins';
 import { useGame } from '../context/GameContext';
 import PuzzleRenderer from '../components/PuzzleRenderer';
+import { playThunk, playChime } from '../utils/soundManager';
 import './StagePlay.css';
 
 export default function StagePlay() {
@@ -22,14 +23,20 @@ export default function StagePlay() {
   const [index, setIndex] = useState(alreadyCompleted ? stage?.puzzles.length ?? 0 : getPuzzleIndex(numericId));
   const [justCompleted, setJustCompleted] = useState(false);
   const skin = getThemeSkin(stage?.theme);
-  const themeStyle = { '--stage-accent': skin.accent, '--stage-bg': skin.gradient };
+  
+  // Use explicit stage accent if available, fallback to skin
+  const stageAccent = stage?.accentColor || skin.accent;
+  const themeStyle = { 
+    '--stage-accent': stageAccent, 
+    '--stage-bg': skin.gradient 
+  };
 
   if (!stage || !unlocked) {
     return (
       <div className="stage-page">
         <div className="stage-shell">
           <p>This stage isn&rsquo;t reachable yet.</p>
-          <Link to="/" className="back-link">
+          <Link to="/map" className="back-link">
             <ArrowLeft size={15} /> Back to the map
           </Link>
         </div>
@@ -44,6 +51,8 @@ export default function StagePlay() {
     if (next >= stage.puzzles.length) {
       completeStage(numericId);
       setJustCompleted(true);
+      playThunk();
+      setTimeout(playChime, 700);
     } else {
       setPuzzleIndex(numericId, next);
     }
@@ -57,9 +66,18 @@ export default function StagePlay() {
           <span key={i}>{skin.motif}</span>
         ))}
       </div>
-      <Link to="/" className="back-link">
-        <ArrowLeft size={15} /> Expedition map
-      </Link>
+      <div className="stage-header-bar">
+        <Link to="/map" className="back-link">
+          <ArrowLeft size={15} /> Expedition map
+        </Link>
+        {started && !done && (
+          <div className="stage-progress-dots">
+            {stage.puzzles.map((_, i) => (
+              <span key={i} className={`progress-dot ${i < index ? 'solved' : i === index ? 'current' : ''}`} />
+            ))}
+          </div>
+        )}
+      </div>
 
       {!started && !done && (
         <div className="stage-intro enter-stage">
@@ -91,14 +109,33 @@ export default function StagePlay() {
         <div className="treasure-reveal enter-stage">
           <div className={`seal ${justCompleted ? 'stamp-in' : ''}`}>
             <Gem size={34} />
+            {justCompleted && (
+              <div className="particle-burst">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <span key={i} className="burst-spark" style={{'--i': i}}></span>
+                ))}
+              </div>
+            )}
           </div>
           <h2>Stage Cleared</h2>
-          <p className="treasure-name">
-            <Sparkles size={16} /> {stage.treasure}
+          <p className="treasure-name" style={{
+            animation: justCompleted ? `typewriter ${stage.treasure.length * 0.05}s steps(${stage.treasure.length}) forwards` : 'none',
+            overflow: 'hidden',
+            whiteSpace: 'nowrap',
+            width: justCompleted ? '0' : '100%',
+            margin: '0 auto 0.6rem'
+          }}>
+            <Sparkles size={16} /> <span className="treasure-text-reveal">{stage.treasure}</span>
           </p>
-          <p className="treasure-caption">The passkey held true. This treasure is yours.</p>
-          <div className="reveal-actions">
-            <Link to="/" className="begin-btn secondary">
+          <p className="treasure-caption" style={{
+             opacity: justCompleted ? 0 : 1,
+             animation: justCompleted ? 'fade-in 1s ease forwards 1.5s' : 'none'
+          }}>The passkey held true. This treasure is yours.</p>
+          <div className="reveal-actions" style={{
+             opacity: justCompleted ? 0 : 1,
+             animation: justCompleted ? 'fade-in 1s ease forwards 2s' : 'none'
+          }}>
+            <Link to="/map" className="begin-btn secondary">
               Return to the map
             </Link>
             {getStage(numericId + 1) && (
