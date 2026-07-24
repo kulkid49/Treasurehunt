@@ -150,3 +150,109 @@
   justify-content: center;
   flex-wrap: wrap;
 }
+
+.stage-page {
+  --stage-accent: var(--brass);
+  --stage-bg: linear-gradient(135deg, var(--ink), var(--ink-soft));
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.stage-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--stage-bg);
+  opacity: 0.95;
+}
+
+.stage-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--stage-accent) 16%, transparent), transparent 32%);
+  pointer-events: none;
+}
+
+.theme-motif {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+  opacity: 0.42;
+}
+
+.theme-motif span {
+  position: absolute;
+  top: -2rem;
+  left: calc((var(--i, 0) + 1) * 7%);
+  color: var(--stage-accent);
+  font-size: 1rem;
+  animation: motif-fall 9s linear infinite;
+  animation-delay: calc(var(--i, 0) * -0.7s);
+}
+
+.theme-motif span:nth-child(n) { --i: 1; }
+.theme-motif span:nth-child(2n) { --i: 3; font-size: 0.7rem; }
+.theme-motif span:nth-child(3n) { --i: 5; }
+.theme-motif span:nth-child(4n) { --i: 7; }
+.theme-motif span:nth-child(5n) { --i: 9; }
+.theme-motif span:nth-child(6n) { --i: 11; font-size: 1.2rem; }
+.theme-motif span:nth-child(7n) { --i: 13; }
+
+.theme-cyberpunk .theme-motif span { animation-name: motif-glitch; }
+.theme-deep-sea .theme-motif span { animation-name: motif-rise; top: auto; bottom: -2rem; border: 1px solid currentColor; border-radius: 50%; color: transparent; box-shadow: 0 0 8px var(--stage-accent); }
+.theme-steampunk .theme-motif span { animation-name: motif-spin; }
+.theme-volcano .theme-motif span { animation-name: motif-ember; }
+
+.enter-stage,
+.stage-play {
+  animation: stage-enter 0.48s ease both;
+}
+
+.stage-theme,
+.treasure-name {
+  color: var(--stage-accent);
+}
+
+.stage-intro,
+.treasure-reveal {
+  border-color: color-mix(in srgb, var(--stage-accent) 34%, var(--ink-line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--stage-accent) 14%, transparent), 0 24px 70px rgba(0, 0, 0, 0.34);
+}
+
+.begin-btn {
+  background: color-mix(in srgb, var(--stage-accent) 76%, var(--brass));
+}
+
+.begin-btn:hover {
+  background: color-mix(in srgb, var(--stage-accent) 90%, white);
+  transform: translateY(-1px);
+}
+
+@keyframes stage-enter {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes motif-fall {
+  from { transform: translate3d(-10px, -8vh, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.7; }
+  to { transform: translate3d(18px, 108vh, 0) rotate(180deg); opacity: 0; }
+}
+
+@keyframes motif-rise { from { transform: translateY(0) scale(.7); opacity: 0; } 20% { opacity: .8; } to { transform: translateY(-108vh) scale(1.4); opacity: 0; } }
+@keyframes motif-spin { from { transform: translateY(-8vh) rotate(0deg); opacity: 0; } 20% { opacity: .65; } to { transform: translateY(108vh) rotate(720deg); opacity: 0; } }
+@keyframes motif-ember { from { transform: translateY(105vh) scale(.5); opacity: 0; } 15% { opacity: .8; } to { transform: translateY(-10vh) translateX(22px) scale(1); opacity: 0; } }
+@keyframes motif-glitch { 0%, 100% { transform: translate(0, 0); opacity: .15; } 15% { transform: translate(14px, 18vh); opacity: .75; } 16% { transform: translate(-8px, 18vh); } 45% { transform: translate(18px, 55vh); } 70% { transform: translate(-10px, 82vh); opacity: .55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-motif span,
+  .enter-stage,
+  .stage-play {
+    animation: none !important;
+  }
+}

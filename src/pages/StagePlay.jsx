@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Gem, Sparkles } from 'lucide-react';
 import { getStage } from '../data/stages';
+import { getThemeSkin } from '../utils/themeSkins';
 import { useGame } from '../context/GameContext';
 import PuzzleRenderer from '../components/PuzzleRenderer';
 import './StagePlay.css';
@@ -20,6 +21,8 @@ export default function StagePlay() {
   const [started, setStarted] = useState(alreadyCompleted);
   const [index, setIndex] = useState(alreadyCompleted ? stage?.puzzles.length ?? 0 : getPuzzleIndex(numericId));
   const [justCompleted, setJustCompleted] = useState(false);
+  const skin = getThemeSkin(stage?.theme);
+  const themeStyle = { '--stage-accent': skin.accent, '--stage-bg': skin.gradient };
 
   if (!stage || !unlocked) {
     return (
@@ -48,13 +51,18 @@ export default function StagePlay() {
   }
 
   return (
-    <div className="stage-page">
+    <div className={`stage-page theme-${skin.name}`} style={themeStyle}>
+      <div className="theme-motif" aria-hidden="true">
+        {Array.from({ length: 14 }).map((_, i) => (
+          <span key={i}>{skin.motif}</span>
+        ))}
+      </div>
       <Link to="/" className="back-link">
         <ArrowLeft size={15} /> Expedition map
       </Link>
 
       {!started && !done && (
-        <div className="stage-intro">
+        <div className="stage-intro enter-stage">
           <span className="stage-theme mono">{stage.theme}</span>
           <h1>{stage.title}</h1>
           <p className="stage-tagline">{stage.tagline}</p>
@@ -66,7 +74,7 @@ export default function StagePlay() {
       )}
 
       {started && !done && (
-        <div className="stage-play">
+        <div className="stage-play" key={`play-${index}`}>
           <p className="stage-title-mini">{stage.title}</p>
           <PuzzleRenderer
             key={index}
@@ -74,12 +82,13 @@ export default function StagePlay() {
             index={index}
             total={stage.puzzles.length}
             onSolved={handleSolved}
+            accent={skin.accent}
           />
         </div>
       )}
 
       {done && (
-        <div className="treasure-reveal">
+        <div className="treasure-reveal enter-stage">
           <div className={`seal ${justCompleted ? 'stamp-in' : ''}`}>
             <Gem size={34} />
           </div>

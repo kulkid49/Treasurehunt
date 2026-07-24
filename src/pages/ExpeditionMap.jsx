@@ -7,6 +7,7 @@ import './ExpeditionMap.css';
 export default function ExpeditionMap() {
   const { isStageUnlocked, isStageCompleted, resetProgress, progress } = useGame();
   const completedCount = progress.completedStages.length;
+  const trailStyle = { '--trail-progress': `${Math.max(0, (completedCount / 49) * 100)}%` };
 
   return (
     <div className="map-page">
@@ -28,11 +29,12 @@ export default function ExpeditionMap() {
         )}
       </header>
 
-      <ol className="trail">
+      <ol className="trail" style={trailStyle}>
         {TRAIL.map((stage, i) => {
           const unlocked = isStageUnlocked(stage.id);
           const completed = isStageCompleted(stage.id);
           const side = i % 2 === 0 ? 'left' : 'right';
+          const isNext = unlocked && !completed;
           const nodeClass = completed ? 'completed' : unlocked ? 'unlocked' : 'locked';
 
           const content = (
@@ -55,7 +57,7 @@ export default function ExpeditionMap() {
           );
 
           return (
-            <li key={stage.id} className={`trail-item ${side}`}>
+            <li key={stage.id} className={`trail-item ${side} ${completed ? 'is-completed' : ''} ${isNext ? 'is-next' : ''}`}>
               {unlocked && stage.playable ? (
                 <Link to={`/stage/${stage.id}`} className="trail-link">
                   {content}
